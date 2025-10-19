@@ -48,7 +48,7 @@ public class AllocationService {
 
         Map<Long, BigDecimal> allocationMap = handleAllocation(deposits, depositPlans);
 
-        //To-Do: Update to Customer Portfolio's
+        //To-Do: Update Customer Portfolio's net deposits
 
         return allocationMap.entrySet().stream()
                 .collect(Collectors.toMap(e -> e.getKey(), Map.Entry::getValue));

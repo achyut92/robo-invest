@@ -38,9 +38,9 @@ public class Customer {
     @OneToMany(mappedBy = "customer")
     Set<DepositPlan> depositPlans;
 
-    /*public Optional<Portfolio> fetchFolioById(Long id) {
+    public Optional<Portfolio> fetchFolioById(Long id) {
         return this.portfolios.stream()
                 .filter(folio -> folio.getId().equals(id))
                 .findFirst();
-    }*/
+    }
 }
