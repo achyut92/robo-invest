@@ -1,11 +1,11 @@
 package com.robo_invest.app.service;
 
 import com.robo_invest.app.enums.PlanType;
+import com.robo_invest.app.error.Exceptions.AccountNotFoundException;
 import com.robo_invest.app.model.Customer;
 import com.robo_invest.app.model.Deposit;
 import com.robo_invest.app.model.DepositPlan;
 import com.robo_invest.app.model.DepositPlanAllocation;
-import com.robo_invest.app.model.Portfolio;
 import com.robo_invest.app.repository.CustomerRepository;
 import com.robo_invest.app.repository.DepositPlanRepository;
 import com.robo_invest.app.repository.DepositRepository;
@@ -40,13 +40,15 @@ public class AllocationService {
     public Map<Long, BigDecimal> allocate(Long customerId) {
         Optional<Customer> customerOpt = customerRepository.findById(customerId);
         if (customerOpt.isEmpty()) {
-            new Exception("No customer found");
+            throw new AccountNotFoundException();
         }
         Customer customer = customerOpt.get();
         List<Deposit> deposits = depositRepository.findByReferenceCode(customer.getReferenceCode());
         List<DepositPlan> depositPlans = depositPlanRepository.findByCustomer(customer);
 
         Map<Long, BigDecimal> allocationMap = handleAllocation(deposits, depositPlans);
+
+        //To-Do: Update to Customer Portfolio's
 
         return allocationMap.entrySet().stream()
                 .collect(Collectors.toMap(e -> e.getKey(), Map.Entry::getValue));
